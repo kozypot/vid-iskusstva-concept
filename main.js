@@ -101,22 +101,83 @@
     orderEl.textContent = orderText;
   }
   form.addEventListener('change', update); update();
-  $('#copy').addEventListener('click', e => {
-    const b = e.currentTarget, txt = `${orderText} — ${sumEl.textContent} р.`;
-    const done = () => { b.textContent = 'Скопировано ✓'; setTimeout(() => b.textContent = 'Скопировать заказ', 1800); };
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => { prompt('Скопируйте заказ:', txt); });
+  /* ---------- order (cart) ---------- */
+  const MENU = {
+    'm-bu': [['Классика США', 62], ['Classic cheeseburger', 74], ['Chicken артхаус', 77], ['Грибной', 82], ['Red Hot Chili Peppers', 83],
+      ['Blue cheeseburger', 92], ['Гурман burger', 92], ['Двойное искусство', 117], ['Бургер с креветкой', 119], ['Бургер с сёмгой', 149]],
+    'm-sh': [['Шаурма куриная', [['маленькая', 48], ['средняя', 60], ['большая', 76]]]],
+    'm-di': [['Удон', [['с курицей', 60], ['с креветкой', 95]]], ['Якисоба', [['с курицей', 60], ['с креветкой', 95]]],
+      ['Салат', [['с курицей', 60], ['с креветкой', 95]]], ['Сулугуни в лаваше', [['без курицы', 60], ['с курицей', 85]]],
+      ['Фунчоза с курицей', 75], ['Фунчоза с креветкой', 95]],
+    'm-co': [['Комбо искусство', 110], ['Комбо артхаус', 120]],
+    'm-sa': [['Соус', [['чесночный', 9], ['BBQ', 9], ['чили', 9], ['сладкий чили', 9], ['кетчуп', 9], ['медово-горчичный', 9], ['сырный', 9], ['кисло-сладкий', 9], ['дорблю', 9]]]]
+  };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // enhance the static menu: keep names and descriptions, add «+» buttons
+  Object.entries(MENU).forEach(([id, items]) => {
+    const ul = d.getElementById(id); if (!ul) return;
+    const lis = [...ul.children];
+    items.forEach(([name, p], i) => {
+      let li = lis.find(l => l.querySelector('span') && l.querySelector('span').firstChild.textContent.trim().startsWith(name.split(' ')[0]) && !l.dataset.done) || null;
+      if (id === 'm-sh' || id === 'm-sa') { li = lis[0]; }
+      if (!li) return;
+      li.dataset.done = 1;
+      const right = li.querySelector('b');
+      if (Array.isArray(p)) {
+        if (right) right.remove();
+        const vs = d.createElement('span'); vs.className = 'vars';
+        vs.innerHTML = p.map(([v, pr]) => `<button type="button" class="addv" data-n="${esc(name + ', ' + v)}" data-p="${pr}">${esc(v)} <b>${pr}</b><i>+</i></button>`).join('');
+        li.querySelector('span').appendChild(vs);
+      } else {
+        const b = d.createElement('button'); b.type = 'button'; b.className = 'add'; b.dataset.n = name; b.dataset.p = p;
+        b.setAttribute('aria-label', 'Добавить в заказ: ' + name); b.textContent = '+';
+        li.appendChild(b);
+      }
+    });
   });
+  // shawarma tab: hide the static size rows (sizes are buttons now) and point to the builder
+  (() => { const ul = d.getElementById('m-sh'); if (!ul) return; [...ul.children].slice(1).filter(l => !/Добавки/.test(l.textContent)).forEach(l => l.remove());
+    const li = [...ul.children].find(l => /Добавки/.test(l.textContent)); if (li) li.innerHTML = '<span>С добавками и сырным лавашем <small>собери свою шаурму в конструкторе ниже</small></span><a class="btn sm line" href="#build">Собрать</a>'; })();
+  (() => { const ul = d.getElementById('m-sa'); if (ul) [...ul.children].slice(1).forEach(l => l.remove());
+    const sp = ul && ul.querySelector('li > span'); if (sp && sp.firstChild) sp.firstChild.textContent = 'Соусы, 9 р. '; })();
 
-  /* ---------- call sheet ---------- */
-  const sheet = $('#sheet'), sOrder = $('#sheet-order');
-  $$('[data-call]').forEach(b => b.addEventListener('click', () => {
-    const fromBuild = !!b.closest('#build');
-    sOrder.hidden = !fromBuild;
-    if (fromBuild) sOrder.textContent = `Ваш заказ: ${orderText} — ${sumEl.textContent} р. Просто продиктуйте его.`;
-    sheet.hidden = false; sheet.querySelector('.srow').focus();
-  }));
-  const close = () => sheet.hidden = true;
-  sheet.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+  let cart = []; try { cart = JSON.parse(sessionStorage.getItem('viCart') || '[]'); } catch (e) {}
+  const save = () => { try { sessionStorage.setItem('viCart', JSON.stringify(cart)); } catch (e) {} };
+  const total = () => cart.reduce((s, i) => s + i.p * i.q, 0), count = () => cart.reduce((s, i) => s + i.q, 0);
+  const orderStr = () => cart.map(i => i.n + (i.q > 1 ? ' ×' + i.q : '')).join('; ') + ` — итого ${total()} р.`;
+  const toast = $('#toast'); let tt;
+  const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); };
+  function add(n, p) { const it = cart.find(i => i.n === n); it ? it.q++ : cart.push({ n, p: +p, q: 1 }); save(); render(); say('В заказе: ' + n); }
+  const clist = $('#clist'), fab = $('#cartfab'), abarMain = $('#abarMain');
+  function render() {
+    const c = count(), s = total();
+    $$('[data-cnt]').forEach(e => e.textContent = c); $$('[data-sum]').forEach(e => e.textContent = s);
+    fab.hidden = !c;
+    abarMain.innerHTML = c ? `Заказ · ${s} р.` : 'Позвонить';
+    abarMain.classList.toggle('has', !!c);
+    clist.innerHTML = cart.map((i, k) => `<li><span>${esc(i.n)}</span><span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Меньше">−</button><b>${i.q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Больше">+</button></span><em>${i.p * i.q}</em></li>`).join('') || '<li class="empty">Пока пусто — жми «+» в меню</li>';
+  }
+  clist.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const i = cart[+b.dataset.k]; i.q += +b.dataset.d; if (i.q < 1) cart.splice(+b.dataset.k, 1); save(); render(); });
+  d.addEventListener('click', e => { const b = e.target.closest('.add,.addv'); if (b) { add(b.dataset.n, b.dataset.p); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
+  $('#addShawarma').addEventListener('click', () => add(orderText.replace('Шаурма куриная, ', 'Шаурма ') , sumEl.textContent));
+  render();
+
+  /* ---------- sheets: cart and «куда позвонить» ---------- */
+  const sheet = $('#sheet'), sOrder = $('#sheet-order'), cartS = $('#cart');
+  const openCall = () => { cartS.hidden = true; sOrder.hidden = !count(); if (count()) sOrder.textContent = `Ваш заказ: ${orderStr()} Просто продиктуйте его.`; sheet.hidden = false; sheet.querySelector('.srow').focus(); };
+  const openCart = () => { render(); cartS.hidden = false; };
+  $$('[data-call]').forEach(b => b.addEventListener('click', openCall));
+  abarMain.addEventListener('click', () => count() ? openCart() : openCall());
+  fab.addEventListener('click', openCart);
+  $('#cartCall').addEventListener('click', openCall);
+  $('#cartClear').addEventListener('click', () => { cart = []; save(); render(); });
+  $('#cartCopy').addEventListener('click', e => {
+    const b = e.currentTarget, txt = orderStr();
+    const done = () => { b.textContent = 'Скопировано ✓'; setTimeout(() => b.textContent = 'Скопировать', 1800); };
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => prompt('Скопируйте заказ:', txt));
+  });
+  const close = () => { sheet.hidden = true; cartS.hidden = true; };
+  $$('[data-close]').forEach(b => b.addEventListener('click', close));
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   /* ---------- menu tabs ---------- */

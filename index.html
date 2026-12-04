@@ -14,7 +14,7 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="video/fire.webp">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <script>(function(h){h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('motion');})(document.documentElement);</script>
 </head>
 <body>
@@ -22,8 +22,8 @@
 <header class="top">
   <a class="mark" href="#hero" aria-label="вид искусства, наверх"><img src="img/logo-white.png" alt="" width="408" height="453"></a>
   <nav aria-label="Разделы">
-    <a href="#build">Собрать</a>
     <a href="#menu">Меню</a>
+    <a href="#build">Шаурма</a>
     <a href="#where">Адреса</a>
   </nav>
 </header>
@@ -39,66 +39,10 @@
     <div class="htext">
       <h1>Шаурма и бургеры прямо с&nbsp;гриля</h1>
       <p class="lead">Тирасполь и Бендеры. Каждый день с 10:00 до 22:00.</p>
-      <p class="cta"><a class="btn" href="#build">Собрать шаурму</a><button class="btn line" type="button" data-call>Позвонить</button></p>
+      <p class="cta"><a class="btn" href="#menu">Сделать заказ</a><button class="btn line" type="button" data-call>Позвонить</button></p>
       <p class="status" data-status>Ежедневно, 10:00–22:00</p>
     </div>
     <p class="bottomline"><span>Шаурма · бургеры · фунчоза</span><span class="cue" aria-hidden="true">Листай ↓</span></p>
-  </div>
-</section>
-
-<!-- 2. BUILDER: build your shawarma, price adds up, then call -->
-<section id="build">
-  <div class="wrap">
-    <h2>Собери свою<br>шаурму</h2>
-    <p class="sub">Выбери размер и добавки — цена посчитается сама. Останется позвонить.</p>
-  </div>
-  <div class="wrap builder">
-    <div class="art" aria-hidden="true"><svg id="stack" viewBox="0 175 420 285"></svg></div>
-    <form class="controls" id="controls" onsubmit="return false">
-      <fieldset>
-        <legend>Размер</legend>
-        <div class="seg" role="radiogroup">
-          <label><input type="radio" name="size" value="s" data-price="48"><span>Маленькая<b>48</b></span></label>
-          <label><input type="radio" name="size" value="m" data-price="60" checked><span>Средняя<b>60</b></span></label>
-          <label><input type="radio" name="size" value="l" data-price="76"><span>Большая<b>76</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Лаваш</legend>
-        <div class="seg two" role="radiogroup">
-          <label><input type="radio" name="lavash" value="plain" data-price="0" checked><span>Обычный</span></label>
-          <label><input type="radio" name="lavash" value="cheese" data-price="5"><span>Сырный<b>+5</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Добавки</legend>
-        <div class="chips">
-          <label><input type="checkbox" name="add" value="meat" data-price="20"><span>Двойное мясо<b>+20</b></span></label>
-          <label><input type="checkbox" name="add" value="suluguni" data-price="15"><span>Сулугуни<b>+15</b></span></label>
-          <label><input type="checkbox" name="add" value="cheddar" data-price="15"><span>Чеддер<b>+15</b></span></label>
-          <label><input type="checkbox" name="add" value="fries" data-price="15"><span>Картошка фри<b>+15</b></span></label>
-          <label><input type="checkbox" name="add" value="pineapple" data-price="13"><span>Ананасы<b>+13</b></span></label>
-          <label><input type="checkbox" name="add" value="onion" data-price="10"><span>Лук-карамель<b>+10</b></span></label>
-          <label><input type="checkbox" name="add" value="mushroom" data-price="8"><span>Грибы<b>+8</b></span></label>
-          <label><input type="checkbox" name="add" value="hot" data-price="6"><span>Острое<b>+6</b></span></label>
-        </div>
-      </fieldset>
-      <div class="total">
-        <p class="sum"><span>Итого</span><b><output id="sum">60</output> р.</b></p>
-        <p class="order" id="order">Шаурма куриная, средняя</p>
-        <p class="acts"><button class="btn" type="button" data-call>Позвонить и заказать</button><button class="btn line" type="button" id="copy">Скопировать заказ</button></p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- 3. MADE BY HAND -->
-<section id="hands">
-  <div class="wrap"><h2>На кухне</h2></div>
-  <div class="wrap reel">
-    <figure class="clip"><video data-src="video/build.mp4" poster="video/build.webp" muted loop playsinline preload="none" aria-label="Шаурму собирают: соус, курица, овощи, лаваш"></video><figcaption>Соус, курица, свежие овощи — заворачиваем и на гриль</figcaption></figure>
-    <figure class="clip"><video data-src="video/smash.mp4" poster="video/smash.webp" muted loop playsinline preload="none" aria-label="Котлеты прижимают к плите и кладут сверху чеддер"></video><figcaption>Котлету прижимаем к раскалённой плите, сверху чеддер</figcaption></figure>
-    <figure class="clip owner"><img src="img/owner.webp" alt="Владелец «вид искусства» с шаурмой в руках, глаза закрыты от удовольствия" width="720" height="1280" loading="lazy"><figcaption>Владелец «вида искусства»</figcaption></figure>
   </div>
 </section>
 
@@ -106,6 +50,7 @@
 <section id="menu">
   <div class="wrap">
     <h2>Меню</h2>
+    <p class="sub">Жми «+», чтобы собрать заказ. Потом звони — весь список будет перед глазами.</p>
     <div class="tabs" role="tablist" aria-label="Разделы меню">
       <button role="tab" aria-selected="true" aria-controls="m-bu" id="t-bu">Бургеры</button>
       <button role="tab" aria-selected="false" aria-controls="m-sh" id="t-sh">Шаурма</button>
@@ -151,6 +96,62 @@
   </div>
 </section>
 
+<!-- 2. BUILDER: build your shawarma, price adds up, then call -->
+<section id="build">
+  <div class="wrap">
+    <h2>Шаурма<br>по-своему</h2>
+    <p class="sub">Выбери размер и добавки. Цена посчитается сама — добавь в заказ.</p>
+  </div>
+  <div class="wrap builder">
+    <div class="art" aria-hidden="true"><svg id="stack" viewBox="0 175 420 285"></svg></div>
+    <form class="controls" id="controls" onsubmit="return false">
+      <fieldset>
+        <legend>Размер</legend>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="size" value="s" data-price="48"><span>Маленькая<b>48</b></span></label>
+          <label><input type="radio" name="size" value="m" data-price="60" checked><span>Средняя<b>60</b></span></label>
+          <label><input type="radio" name="size" value="l" data-price="76"><span>Большая<b>76</b></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Лаваш</legend>
+        <div class="seg two" role="radiogroup">
+          <label><input type="radio" name="lavash" value="plain" data-price="0" checked><span>Обычный</span></label>
+          <label><input type="radio" name="lavash" value="cheese" data-price="5"><span>Сырный<b>+5</b></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Добавки</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="add" value="meat" data-price="20"><span>Двойное мясо<b>+20</b></span></label>
+          <label><input type="checkbox" name="add" value="suluguni" data-price="15"><span>Сулугуни<b>+15</b></span></label>
+          <label><input type="checkbox" name="add" value="cheddar" data-price="15"><span>Чеддер<b>+15</b></span></label>
+          <label><input type="checkbox" name="add" value="fries" data-price="15"><span>Картошка фри<b>+15</b></span></label>
+          <label><input type="checkbox" name="add" value="pineapple" data-price="13"><span>Ананасы<b>+13</b></span></label>
+          <label><input type="checkbox" name="add" value="onion" data-price="10"><span>Лук-карамель<b>+10</b></span></label>
+          <label><input type="checkbox" name="add" value="mushroom" data-price="8"><span>Грибы<b>+8</b></span></label>
+          <label><input type="checkbox" name="add" value="hot" data-price="6"><span>Острое<b>+6</b></span></label>
+        </div>
+      </fieldset>
+      <div class="total">
+        <p class="sum"><span>Итого</span><b><output id="sum">60</output> р.</b></p>
+        <p class="order" id="order">Шаурма куриная, средняя</p>
+        <p class="acts"><button class="btn" type="button" id="addShawarma">Добавить в заказ</button></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 3. MADE BY HAND -->
+<section id="hands">
+  <div class="wrap"><h2>На кухне</h2></div>
+  <div class="wrap reel">
+    <figure class="clip"><video data-src="video/build.mp4" poster="video/build.webp" muted loop playsinline preload="none" aria-label="Шаурму собирают: соус, курица, овощи, лаваш"></video><figcaption>Соус, курица, свежие овощи — заворачиваем и на гриль</figcaption></figure>
+    <figure class="clip"><video data-src="video/smash.mp4" poster="video/smash.webp" muted loop playsinline preload="none" aria-label="Котлеты прижимают к плите и кладут сверху чеддер"></video><figcaption>Котлету прижимаем к раскалённой плите, сверху чеддер</figcaption></figure>
+    <figure class="clip owner"><img src="img/owner.webp" alt="Владелец «вид искусства» с шаурмой в руках, глаза закрыты от удовольствия" width="720" height="1280" loading="lazy"><figcaption>Владелец «вида искусства»</figcaption></figure>
+  </div>
+</section>
+
 <!-- 5. WHERE -->
 <section id="where">
   <div class="wrap"><h2>Где нас<br>найти</h2></div>
@@ -177,9 +178,23 @@
 
 <nav class="abar" aria-label="Быстрые действия">
   <a href="#menu">Меню</a>
-  <button type="button" data-call>Позвонить</button>
+  <button type="button" id="abarMain">Позвонить</button>
   <a href="#where">Адреса</a>
 </nav>
+
+<button class="cartfab" id="cartfab" type="button" hidden>Заказ · <span data-cnt>0</span> · <b data-sum>0</b> р.</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card">
+    <p class="sheet-t" id="cart-t">Твой заказ</p>
+    <ul class="clist" id="clist"></ul>
+    <p class="ctotal"><span>Итого</span><b><span data-sum>0</span> р.</b></p>
+    <p class="acts"><button class="btn" type="button" id="cartCall">Позвонить и заказать</button><button class="btn line" type="button" id="cartCopy">Скопировать</button></p>
+    <p class="cfoot"><button class="sheet-x" type="button" id="cartClear">Очистить</button><button class="sheet-x" type="button" data-close>Закрыть</button></p>
+  </div>
+</div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
   <div class="sheet-bg" data-close></div>
@@ -195,6 +210,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
