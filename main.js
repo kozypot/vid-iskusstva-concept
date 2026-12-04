@@ -18,9 +18,9 @@
   /* ---------- shawarma builder: their real cut shawarma with callouts ---------- */
   const SIZES = { s: ['маленькая', .84], m: ['средняя', .92], l: ['большая', 1] };
   const ADD = { meat: 'двойное мясо', suluguni: 'сулугуни', cheddar: 'чеддер', fries: 'картошка фри', pineapple: 'ананасы', onion: 'лук-карамель', mushroom: 'грибы', hot: 'острое' };
-  // points on the photo (x %, y % of a 100 × 165 box)
-  const BASE = [['Курица', 14, 38, 23], ['Соус', 24, 34, 38], ['Помидор', 33, 46, 51], ['Капуста', 42, 43, 66], ['Лаваш', 54, 40, 92]];
-  const TGT = { cheese: [50, 92], meat: [47, 25], suluguni: [52, 38], cheddar: [49, 45], fries: [45, 33], pineapple: [52, 54], onion: [49, 60], mushroom: [44, 48], hot: [53, 30] };
+  // points on the photo, in a 100 × 121 box (photo sits at x 19–97)
+  const BASE = [['Лаваш', 14, 73.6, 21.8], ['Курица', 30, 62.7, 47.2], ['Капуста', 44, 32.3, 52], ['Помидор', 58, 40.1, 72.6], ['Соус', 72, 47.1, 83.5]];
+  const TGT = { cheese: [77.5, 36.3], meat: [64.2, 54.5], suluguni: [58, 66.6], cheddar: [65.8, 75], fries: [42.4, 60.5], pineapple: [61.9, 87.1], onion: [67.4, 96.8], mushroom: [38.5, 84.7], hot: [50.2, 48.4] };
   const ORDER = ['cheese', 'meat', 'suluguni', 'cheddar', 'fries', 'mushroom', 'pineapple', 'onion', 'hot'];
   const shot = $('#shot'), lines = $('#lines'), labs = $('#labs');
   const form = $('#controls'), sumEl = $('#sum'), orderEl = $('#order');
@@ -32,12 +32,14 @@
     shot.style.transform = `scale(${SIZES[size.value][1]})`;
     const on = ORDER.filter(k => k === 'cheese' ? cheese : adds.some(a => a.value === k));
     let svgs = '', html = '';
-    BASE.forEach(([t, ly, tx, ty]) => { const y = ly * 1.65; svgs += `<line x1="27" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="1.1"/>`; html += `<span class="cl base" style="left:2%;top:${ly}%">${t}</span>`; });
+    BASE.forEach(([t, ly, tx, ty]) => { const y = ly * 1.21; svgs += `<line x1="19" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="1.1"/>`; html += `<span class="cl base" style="left:1%;top:${ly}%">${t}</span>`; });
+    let leg = '';
     on.forEach((k, i) => {
-      const ly = 34 + i * 7.4, y = ly * 1.65, [tx, ty] = TGT[k], fresh = !shown.has(k);
-      svgs += `<line class="hot${fresh ? ' draw' : ''}" x1="63" y1="${y}" x2="${tx}" y2="${ty}"/><circle class="hot" cx="${tx}" cy="${ty}" r="1.3"/>`;
-      html += `<span class="cl ad${fresh ? ' pop' : ''}" style="right:2%;top:${ly}%">+ ${k === 'cheese' ? 'сырный лаваш' : ADD[k]}</span>`;
+      const [tx, ty] = TGT[k], fresh = !shown.has(k), name = k === 'cheese' ? 'сырный лаваш' : ADD[k];
+      svgs += `<g class="dot${fresh ? ' pop' : ''}"><circle cx="${tx}" cy="${ty}" r="3.4"/><text x="${tx}" y="${ty + 1.35}">${i + 1}</text></g>`;
+      leg += `<span class="${fresh ? 'pop' : ''}"><i>${i + 1}</i>${name}</span>`;
     });
+    $('#legend').innerHTML = leg || '<span class="none">Добавки появятся здесь</span>';
     lines.innerHTML = svgs; labs.innerHTML = html; shown = new Set(on);
     const price = +size.dataset.price + +lav.dataset.price + adds.reduce((s, a) => s + +a.dataset.price, 0);
     sumEl.textContent = price;
