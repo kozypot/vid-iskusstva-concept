@@ -132,7 +132,7 @@
   tabs.forEach(b => b.addEventListener('click', () => show(b))); show(tabs[0]);
 
   /* ---------- videos: load and play near the screen ---------- */
-  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); }), { rootMargin: '200px 0px' });
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = (innerWidth > 860 && v.dataset.srcWide) || v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); }), { rootMargin: '200px 0px' });
   $$('video[data-src]').forEach(v => vio.observe(v));
 
   /* header becomes solid after the hero */

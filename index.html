@@ -8,13 +8,20 @@
 <meta name="format-detection" content="telephone=no">
 <title>вид искусства · шаурма и бургеры · Тирасполь, Бендеры (концепт)</title>
 <meta name="description" content="Концепт сайта для «вид искусства»: шаурма и бургеры в Тирасполе и Бендерах.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="вид искусства · шаурма и бургеры · Тирасполь, Бендеры">
+<meta property="og:description" content="Собери заказ из меню и позвони. Концепт сайта.">
+<meta property="og:image" content="https://kozypot.github.io/vid-iskusstva-concept/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="video/fire.webp">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script>(function(h){h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('motion');})(document.documentElement);</script>
 </head>
 <body>
@@ -33,7 +40,7 @@
 <!-- 1. HERO: giant letters with the grill fire inside; scrolling opens the fire to full screen -->
 <section id="hero">
   <div class="stick">
-    <video class="bg" data-src="video/fire.mp4" poster="video/fire.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video class="bg" data-src="video/fire.mp4" data-src-wide="video/fire-720.mp4" poster="video/fire.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="knock" aria-hidden="true"><span class="w1">ВИД</span><span class="w2">ИСКУССТВА</span></div>
     <div class="shade"></div>
     <div class="htext">
@@ -209,8 +216,8 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="main.js?v=10" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="main.js?v=11" defer></script>
 </body>
 </html>
